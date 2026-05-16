@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawsh Pet Grooming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6B8E76',
+            secondary: '#A3886D',
+            accent: '#C9A96E',
+          },
+          fontFamily: {
+            heading: ['Fraunces', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; color: #2C332F; background: #FBF9F6; margin: 0; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Fraunces', sans-serif; }
+    .animate-on-scroll { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+    /* Layout guard: force all top-level elements to stack vertically */
+    body > header, body > section, body > footer, body > nav,
+    #lp-root > header, #lp-root > section, #lp-root > footer, #lp-root > nav {
+      display: block !important;
+      width: 100% !important;
+      float: none !important;
+    }
+    #lp-root {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      overflow-x: hidden !important;
+    }
+  </style>
+</head>
+<body style="display:block; width:100%; margin:0; padding:0;">
+<div id="lp-root">
+<header class="sticky top-0 z-50 bg-[#FBF9F6]/95 backdrop-blur-xl border-b border-[#A3886D]/10 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 h-24 flex justify-between items-center">
+    
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2 group">
+      <i data-lucide="paw-print" class="w-8 h-8 text-[#C9A96E] transition-transform group-hover:scale-110 duration-300"></i>
+      <span class="font-['Fraunces',_serif] text-3xl font-semibold text-[#2C332F] tracking-tight">Pawsh.</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8 font-['Nunito',_sans-serif] text-[16px] font-medium text-[#2C332F]/80">
+      <a href="#about" class="hover:text-[#6B8E76] transition-colors duration-200">Our Story</a>
+      <a href="#services" class="hover:text-[#6B8E76] transition-colors duration-200">Spa Menu</a>
+      <a href="#features" class="hover:text-[#6B8E76] transition-colors duration-200">The Pawsh Difference</a>
+      <a href="#testimonials" class="hover:text-[#6B8E76] transition-colors duration-200">Reviews</a>
+      <a href="#faq" class="hover:text-[#6B8E76] transition-colors duration-200">FAQ</a>
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:block">
+      <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#6B8E76] text-white font-['Nunito',_sans-serif] font-bold text-sm tracking-wide hover:bg-[#5a7863] hover:shadow-lg hover:shadow-[#6B8E76]/20 transition-all duration-300">
+        Book Appointment
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 text-[#2C332F] hover:text-[#6B8E76] transition-colors" aria-label="Toggle menu">
+      <i data-lucide="menu" class="w-7 h-7"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-0 w-full bg-[#FBF9F6] border-b border-[#A3886D]/10 shadow-2xl shadow-[#2C332F]/5">
+    <nav class="flex flex-col px-6 py-8 gap-6 font-['Nunito',_sans-serif] text-lg text-[#2C332F]">
+      <a href="#about" class="mobile-link flex items-center justify-between border-b border-[#A3886D]/10 pb-4">Our Story <i data-lucide="chevron-right" class="w-4 h-4 text-[#C9A96E]"></i></a>
+      <a href="#services" class="mobile-link flex items-center justify-between border-b border-[#A3886D]/10 pb-4">Spa Menu <i data-lucide="chevron-right" class="w-4 h-4 text-[#C9A96E]"></i></a>
+      <a href="#features" class="mobile-link flex items-center justify-between border-b border-[#A3886D]/10 pb-4">The Pawsh Difference <i data-lucide="chevron-right" class="w-4 h-4 text-[#C9A96E]"></i></a>
+      <a href="#testimonials" class="mobile-link flex items-center justify-between border-b border-[#A3886D]/10 pb-4">Reviews <i data-lucide="chevron-right" class="w-4 h-4 text-[#C9A96E]"></i></a>
+      <a href="#faq" class="mobile-link flex items-center justify-between border-b border-[#A3886D]/10 pb-4">FAQ <i data-lucide="chevron-right" class="w-4 h-4 text-[#C9A96E]"></i></a>
+      <a href="#contact" class="mobile-link inline-flex items-center justify-center w-full py-4 mt-2 rounded-2xl bg-[#6B8E76] text-white font-bold tracking-wide">
+        Book Appointment
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const menuIcon = mobileBtn.querySelector('i');
+
+    function toggleMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    mobileBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      });
+    });
+  </script>
+</header>
+
+<section id="hero" class="relative bg-[#FBF9F6] py-20 md:py-28 lg:py-32 overflow-hidden">
+  <!-- Decorative background elements -->
+  <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#A3886D]/5 to-transparent pointer-events-none"></div>
+  <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#6B8E76]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
+      
+      <!-- Text Content -->
+      <div class="lg:col-span-6 flex flex-col space-y-8 animate-on-scroll visible">
+        
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#A3886D]/10 text-[#A3886D] text-sm font-['Nunito',_sans-serif] font-bold tracking-wider uppercase w-fit">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          Inside Animal Lovers Pet Supply, Breckenridge
+        </div>
+
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-['Fraunces',_serif] font-medium text-[#2C332F] leading-[1.1] tracking-tight">
+          Where Mountain Dogs Get the <span class="text-[#6B8E76] italic">Pawsh</span> Treatment.
+        </h1>
+
+        <p class="text-lg md:text-xl text-[#2C332F]/70 font-['Nunito',_sans-serif] leading-relaxed max-w-lg">
+          Experience Breckenridge's premier pet spa. We blend upscale, stress-free grooming with the cozy, welcoming charm of a mountain lodge to ensure your furry best friend looks and feels incredible.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#6B8E76] text-white font-['Nunito',_sans-serif] font-bold text-lg hover:bg-[#5a7863] hover:-translate-y-1 hover:shadow-xl hover:shadow-[#6B8E76]/20 transition-all duration-300">
+            Book Their Spa Day
+            <i data-lucide="calendar-heart" class="ml-2 w-5 h-5"></i>
+          </a>
+          <a href="tel:+1234567890" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white border-2 border-[#A3886D]/20 text-[#2C332F] font-['Nunito',_sans-serif] font-bold text-lg hover:border-[#C9A96E] hover:bg-[#FBF9F6] transition-all duration-300">
+            <i data-lucide="phone" class="mr-2 w-5 h-5 text-[#C9A96E]"></i>
+            Call to Inquire
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4 pt-6 border-t border-[#A3886D]/10">
+          <div class="flex -space-x-3">
+            <div class="w-10 h-10 rounded-full bg-[#E5E7EB] border-2 border-[#FBF9F6] flex items-center justify-center overflow-hidden">
+               <i data-lucide="dog" class="w-5 h-5 text-[#6B8E76]"></i>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-[#E5E7EB] border-2 border-[#FBF9F6] flex items-center justify-center overflow-hidden">
+               <i data-lucide="heart" class="w-5 h-5 text-[#A3886D]"></i>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-[#E5E7EB] border-2 border-[#FBF9F6] flex items-center justify-center overflow-hidden">
+               <i data-lucide="sparkles" class="w-5 h-5 text-[#C9A96E]"></i>
+            </div>
+          </div>
+          <p class="text-sm font-['Nunito',_sans-serif] text-[#2C332F]/70">
+            Trusted by <span class="font-bold text-[#2C332F]">500+</span> happy mountain dogs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Image Content -->
+      <div class="lg:col-span-6 relative animate-on-scroll visible" style="transition-delay: 200ms;">
+        <!-- Decorative background shape -->
+        <div class="absolute -inset-4 bg-[#C9A96E]/20 rounded-[2.5rem] transform rotate-3 scale-105 transition-transform duration-700 hover:rotate-6"></div>
+        <div class="absolute -inset-4 bg-[#6B8E76]/10 rounded-[2.5rem] transform -rotate-2 scale-105 transition-transform duration-700"></div>
+        
+        <!-- Main Image -->
+        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-[#2C332F]/15 aspect-[4/5] sm:aspect-square lg:aspect-[4/5] bg-[#A3886D]/10 group">
+          <img 
+            src="https://zgnpmogdjnnhpwewavnr.supabase.co/storage/v1/object/public/project-images/f358860d-dc8b-4425-9feb-062899a51f46/1778967176003-dflufc.jpg" 
+            alt="Freshly groomed happy dog showing off professional grooming results at Pawsh pet salon in Breckenridge" 
+            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          />
+          
+          <!-- Floating Badge -->
+          <div class="absolute bottom-6 left-6 right-6 sm:right-auto bg-[#FBF9F6]/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-[#A3886D]/10 flex items-center gap-4 transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+            <div class="w-12 h-12 rounded-full bg-[#6B8E76]/10 flex items-center justify-center shrink-0">
+              <i data-lucide="scissors" class="w-6 h-6 text-[#6B8E76]"></i>
+            </div>
+            <div>
+              <p class="font-['Fraunces',_serif] font-bold text-[#2C332F] text-lg leading-tight">Expert Styling</p>
+              <p class="font-['Nunito',_sans-serif] text-sm text-[#2C332F]/70">Gentle, stress-free care.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-20 md:py-28 lg:py-32 bg-[#FBF9F6]">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="animate-on-scroll">
+        <span class="text-sm uppercase tracking-widest font-semibold text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">Welcome to Pawsh</span>
+        <h2 class="mt-4 text-4xl md:text-5xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">Your Pet's Mountain Sanctuary</h2>
+        <p class="mt-6 text-lg leading-relaxed text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+          Nestled inside the beloved Animal Lovers Pet Supply, Pawsh is Breckenridge's premier grooming salon where luxury care meets cozy, mountain-town charm. We believe every dog deserves to be pampered in a calm, welcoming space that feels like a home away from home. Our expert stylists combine artistry with a deep love for animals to ensure your furry companion leaves looking, feeling, and smelling their absolute best.
+        </p>
+        <a href="#contact" class="inline-block mt-8 px-8 py-4 bg-[#6B8E76] text-white rounded-full font-semibold transition-transform hover:scale-105" style="font-family: 'Nunito', sans-serif;">Book a Visit</a>
+      </div>
+      <div class="animate-on-scroll">
+        <img src="https://zgnpmogdjnnhpwewavnr.supabase.co/storage/v1/object/public/project-images/f358860d-dc8b-4425-9feb-062899a51f46/1778966666191-yk1uxl.jpg" alt="Cozy interior of Pawsh grooming salon in Breckenridge with warm mountain-lodge decor, professional grooming stations, and inviting natural light" class="rounded-3xl shadow-xl w-full h-auto object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-20 md:py-28 lg:py-32 bg-white">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 text-center">
+    <div class="animate-on-scroll">
+      <span class="text-sm uppercase tracking-widest font-semibold text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">Our Services</span>
+      <h2 class="mt-4 text-4xl md:text-5xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">Tailored Treatments for Every Pup</h2>
+      <p class="mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+        From a simple refresh to a full spa day, our grooming packages use only the finest organic products to cater to your dog's specific needs.
+      </p>
+    </div>
+    <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+      
+      <div class="bg-[#FBF9F6] p-8 rounded-3xl border border-gray-200/50 shadow-sm hover:shadow-lg transition-shadow duration-300 animate-on-scroll">
+        <div class="bg-[#6B8E76]/10 text-[#6B8E76] w-14 h-14 rounded-full flex items-center justify-center">
+          <i data-lucide="droplets" class="w-7 h-7"></i>
+        </div>
+        <h3 class="mt-6 text-2xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">The Alpine Cleanse</h3>
+        <p class="mt-3 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">A refreshing bath and blow-dry using hypoallergenic shampoos, complete with a brush-out, nail trim, and ear cleaning. Perfect for keeping your adventurer fresh between full grooms.</p>
+      </div>
+      
+      <div class="bg-[#FBF9F6] p-8 rounded-3xl border border-gray-200/50 shadow-sm hover:shadow-lg transition-shadow duration-300 animate-on-scroll" style="transition-delay: 150ms;">
+        <div class="bg-[#6B8E76]/10 text-[#6B8E76] w-14 h-14 rounded-full flex items-center justify-center">
+          <i data-lucide="scissors" class="w-7 h-7"></i>
+        </div>
+        <h3 class="mt-6 text-2xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">The Breck Trim</h3>
+        <p class="mt-3 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">Includes everything in The Alpine Cleanse, plus a full-body haircut and styling tailored to your dog's breed and your personal preference. Keep them looking sharp for the slopes.</p>
+      </div>
+
+      <div class="bg-[#FBF9F6] p-8 rounded-3xl border border-gray-200/50 shadow-sm hover:shadow-lg transition-shadow duration-300 animate-on-scroll" style="transition-delay: 300ms;">
+        <div class="bg-[#6B8E76]/10 text-[#6B8E76] w-14 h-14 rounded-full flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-7 h-7"></i>
+        </div>
+        <h3 class="mt-6 text-2xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">Mountain Spa Paw-ckage</h3>
+        <p class="mt-3 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">The ultimate indulgence. A full groom plus a deep-conditioning treatment, paw balm application for trail-worn pads, and a gentle blueberry facial scrub. Pure bliss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-20 md:py-28 lg:py-32 bg-[#FBF9F6]">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div class="animate-on-scroll">
+      <img src="https://zgnpmogdjnnhpwewavnr.supabase.co/storage/v1/object/public/project-images/f358860d-dc8b-4425-9feb-062899a51f46/1778966683976-w1pw.jpg" alt="Happy freshly groomed dog showcasing the quality work at Pawsh Breckenridge salon" class="rounded-3xl shadow-xl w-full h-auto object-cover">
+    </div>
+    <div class="animate-on-scroll">
+      <span class="text-sm uppercase tracking-widest font-semibold text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">The Pawsh Difference</span>
+      <h2 class="mt-4 text-4xl md:text-5xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">Care That Goes Beyond the Cut</h2>
+      <p class="mt-6 text-lg leading-relaxed text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+        We've designed every aspect of the Pawsh experience to ensure your pet feels safe, loved, and comfortable from the moment they walk through our door.
+      </p>
+      <ul class="mt-10 space-y-8">
+        <li class="flex items-start">
+          <div class="flex-shrink-0 bg-[#6B8E76] text-white w-10 h-10 rounded-full flex items-center justify-center">
+            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+          </div>
+          <div class="ml-4">
+            <h4 class="text-xl font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">Stress-Free Environment</h4>
+            <p class="mt-1 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">One-on-one appointments mean no barking chaos, no cage drying, and a tranquil atmosphere for your pup.</p>
+          </div>
+        </li>
+        <li class="flex items-start">
+          <div class="flex-shrink-0 bg-[#6B8E76] text-white w-10 h-10 rounded-full flex items-center justify-center">
+            <i data-lucide="leaf" class="w-5 h-5"></i>
+          </div>
+          <div class="ml-4">
+            <h4 class="text-xl font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">Premium & Organic Products</h4>
+            <p class="mt-1 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">We exclusively use high-quality, natural shampoos and conditioners that are gentle on skin and coat.</p>
+          </div>
+        </li>
+        <li class="flex items-start">
+          <div class="flex-shrink-0 bg-[#6B8E76] text-white w-10 h-10 rounded-full flex items-center justify-center">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <div class="ml-4">
+            <h4 class="text-xl font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">Expert Mountain Stylists</h4>
+            <p class="mt-1 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">Our certified groomers specialize in all breeds, understanding the unique needs of active mountain dogs.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="py-20 md:py-28 lg:py-32 bg-white">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div class="text-center animate-on-scroll">
+      <span class="text-sm uppercase tracking-widest font-semibold text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">Happy Pups, Happy People</span>
+      <h2 class="mt-4 text-4xl md:text-5xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">Pawsitive Feedback from the Pack</h2>
+    </div>
+    <div class="mt-16 grid lg:grid-cols-2 gap-8">
+      <div class="bg-[#FBF9F6] p-8 rounded-3xl relative animate-on-scroll">
+        <i data-lucide="quote" class="absolute top-6 right-6 w-16 h-16 text-[#6B8E76]/10"></i>
+        <p class="text-lg text-[#2C332F]/90 relative" style="font-family: 'Nunito', sans-serif;">"Luna, our Bernese Mountain Dog, has never looked so fluffy and happy after a groom! The team at Pawsh is incredibly gentle and talented. It's so convenient being right inside Animal Lovers."</p>
+        <div class="flex items-center mt-6">
+          <img src="https://placehold.co/64x64?text=Client+A" alt="Smiling pet owner with their freshly groomed Bernese Mountain Dog" class="w-14 h-14 rounded-full object-cover">
+          <div class="ml-4">
+            <p class="font-bold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">Jessica M. & Luna</p>
+            <p class="text-sm text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">Breckenridge Resident</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-[#FBF9F6] p-8 rounded-3xl relative animate-on-scroll" style="transition-delay: 150ms;">
+        <i data-lucide="quote" class="absolute top-6 right-6 w-16 h-16 text-[#6B8E76]/10"></i>
+        <p class="text-lg text-[#2C332F]/90 relative" style="font-family: 'Nunito', sans-serif;">"The best grooming experience we've had in Summit County. They handled our anxious Aussie, Cooper, with so much patience and care. He came out looking like a show dog. We'll be regulars for sure!"</p>
+        <div class="flex items-center mt-6">
+          <img src="https://placehold.co/64x64?text=Client+B" alt="Happy pet owner with their Australian Shepherd in Breckenridge" class="w-14 h-14 rounded-full object-cover">
+          <div class="ml-4">
+            <p class="font-bold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">David R. & Cooper</p>
+            <p class="text-sm text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">Frisco Visitor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20 md:py-28 lg:py-32 bg-[#6B8E76]/5">
+  <div class="max-w-4xl mx-auto px-6 sm:px-8">
+    <div class="text-center animate-on-scroll">
+      <span class="text-sm uppercase tracking-widest font-semibold text-[#A3886D]" style="font-family: 'Nunito', sans-serif;">Common Questions</span>
+      <h2 class="mt-4 text-4xl md:text-5xl font-medium text-[#2C332F]" style="font-family: 'Fraunces', serif;">Your Questions, Answered</h2>
+      <p class="mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+        Have questions about the Pawsh experience? We've got answers. If you don't see your question here, feel free to contact us.
+      </p>
+    </div>
+    <div class="mt-16 space-y-4" x-data="{ open: 1 }">
+      <div class="bg-white rounded-2xl shadow-sm animate-on-scroll">
+        <button @click="open = (open === 1 ? 0 : 1)" class="w-full flex justify-between items-center text-left p-6">
+          <span class="text-lg font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">How do I book an appointment?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-[#6B8E76] transition-transform" :class="open === 1 && 'rotate-180'"></i>
+        </button>
+        <div x-show="open === 1" x-collapse class="px-6 pb-6 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+          <p>You can book an appointment easily by using the contact form on our website or by giving us a call directly. We recommend booking in advance, especially during peak seasons in Breckenridge, to secure your preferred time.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm animate-on-scroll">
+        <button @click="open = (open === 2 ? 0 : 2)" class="w-full flex justify-between items-center text-left p-6">
+          <span class="text-lg font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">Where are you located?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-[#6B8E76] transition-transform" :class="open === 2 && 'rotate-180'"></i>
+        </button>
+        <div x-show="open === 2" x-collapse class="px-6 pb-6 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+          <p>We are conveniently located inside Animal Lovers Pet Supply in Breckenridge, Colorado. You can drop off your pup for their spa day and pick up all their favorite foods and toys in one stop!</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm animate-on-scroll">
+        <button @click="open = (open === 3 ? 0 : 3)" class="w-full flex justify-between items-center text-left p-6">
+          <span class="text-lg font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">What should I bring for my dog's appointment?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-[#6B8E76] transition-transform" :class="open === 3 && 'rotate-180'"></i>
+        </button>
+        <div x-show="open === 3" x-collapse class="px-6 pb-6 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+          <p>Just bring your dog on a leash! We have everything else covered. Please make sure your dog has had a chance to relieve themselves before the appointment. We also require all dogs to be up-to-date on their rabies vaccinations.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm animate-on-scroll">
+        <button @click="open = (open === 4 ? 0 : 4)" class="w-full flex justify-between items-center text-left p-6">
+          <span class="text-lg font-semibold text-[#2C332F]" style="font-family: 'Nunito', sans-serif;">How long does a grooming session take?</span>
+          <i data-lucide="chevron-down" class="w-5 h-5 text-[#6B8E76] transition-transform" :class="open === 4 && 'rotate-180'"></i>
+        </button>
+        <div x-show="open === 4" x-collapse class="px-6 pb-6 text-[#2C332F]/80" style="font-family: 'Nunito', sans-serif;">
+          <p>Grooming times vary depending on the breed, coat condition, and services requested. On average, a full groom takes about 2-4 hours. We will give you a more accurate time estimate at drop-off and will call you as soon as your pup is ready for pickup.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="relative py-24 lg:py-32 bg-[#FBF9F6] overflow-hidden">
+  <!-- Decorative Abstract Orbs for Premium Vibe -->
+  <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-[#6B8E76] rounded-full mix-blend-multiply filter blur-[100px] opacity-10 animate-[pulse_8s_ease-in-out_infinite]"></div>
+  <div class="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-[#C9A96E] rounded-full mix-blend-multiply filter blur-[120px] opacity-15"></div>
+
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Left Column: Copy & Info -->
+      <div class="lg:col-span-5 space-y-10">
+        <div>
+          <span class="inline-block py-1 px-3 rounded-full bg-[#6B8E76]/10 border border-[#6B8E76]/20 text-[#6B8E76] font-['Nunito'] text-sm font-bold tracking-wider uppercase mb-6">
+            Reserve a Spot
+          </span>
+          <h2 class="font-['Fraunces'] text-4xl md:text-5xl lg:text-6xl text-[#2C332F] leading-[1.1] mb-6">
+            Book Your Dog's <span class="text-[#6B8E76] italic">Spa Day</span>
+          </h2>
+          <p class="font-['Nunito'] text-lg text-[#2C332F]/70 leading-relaxed">
+            Ready for the Pawsh treatment? We're located conveniently inside Animal Lovers Pet Supply in beautiful Breckenridge. Reach out to schedule a grooming appointment or ask about our luxury spa upgrades.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="flex items-start group">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white border border-[#A3886D]/20 shadow-sm flex items-center justify-center text-[#6B8E76] group-hover:bg-[#6B8E76] group-hover:text-white transition-colors duration-300">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div class="ml-5">
+              <h4 class="font-['Fraunces'] text-xl text-[#2C332F] mb-1">Visit Us</h4>
+              <p class="font-['Nunito'] text-[#2C332F]/70">Inside Animal Lovers Pet Supply<br>Breckenridge, CO 80424</p>
+            </div>
+          </div>
+
+          <div class="flex items-start group">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white border border-[#A3886D]/20 shadow-sm flex items-center justify-center text-[#6B8E76] group-hover:bg-[#6B8E76] group-hover:text-white transition-colors duration-300">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <div class="ml-5">
+              <h4 class="font-['Fraunces'] text-xl text-[#2C332F] mb-1">Call the Salon</h4>
+              <p class="font-['Nunito'] text-[#2C332F]/70">(970) 555-PAWS</p>
+            </div>
+          </div>
+
+          <div class="flex items-start group">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white border border-[#A3886D]/20 shadow-sm flex items-center justify-center text-[#6B8E76] group-hover:bg-[#6B8E76] group-hover:text-white transition-colors duration-300">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div class="ml-5">
+              <h4 class="font-['Fraunces'] text-xl text-[#2C332F] mb-1">Grooming Hours</h4>
+              <p class="font-['Nunito'] text-[#2C332F]/70">Tue - Sat: 8:00 AM - 5:00 PM<br>Sun & Mon: Closed for Mountain Adventures</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Glassmorphism Form -->
+      <div class="lg:col-span-7">
+        <div class="bg-white/50 backdrop-blur-2xl border border-white/80 shadow-[0_20px_40px_-15px_rgba(44,51,47,0.08)] rounded-[2.5rem] p-8 sm:p-12 relative overflow-hidden">
+          <!-- Subtle inner glow -->
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#6B8E76] via-[#C9A96E] to-[#A3886D]"></div>
+          
+          <h3 class="font-['Fraunces'] text-2xl text-[#2C332F] mb-8">Send an Inquiry</h3>
+          
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label for="name" class="font-['Nunito'] text-sm font-semibold text-[#2C332F]/80 ml-1">Pet Parent Name</label>
+                <input type="text" id="name" name="name" required 
+                  class="w-full px-5 py-4 bg-white/70 border border-[#A3886D]/20 rounded-2xl font-['Nunito'] text-[#2C332F] placeholder:text-[#2C332F]/40 focus:outline-none focus:ring-2 focus:ring-[#6B8E76] focus:border-transparent focus:bg-white transition-all duration-300" 
+                  placeholder="John & Fido">
+              </div>
+              <div class="space-y-2">
+                <label for="email" class="font-['Nunito'] text-sm font-semibold text-[#2C332F]/80 ml-1">Email Address</label>
+                <input type="email" id="email" name="email" required 
+                  class="w-full px-5 py-4 bg-white/70 border border-[#A3886D]/20 rounded-2xl font-['Nunito'] text-[#2C332F] placeholder:text-[#2C332F]/40 focus:outline-none focus:ring-2 focus:ring-[#6B8E76] focus:border-transparent focus:bg-white transition-all duration-300" 
+                  placeholder="hello@mountaindog.com">
+              </div>
+            </div>
+            
+            <div class="space-y-2">
+              <label for="message" class="font-['Nunito'] text-sm font-semibold text-[#2C332F]/80 ml-1">How can we help?</label>
+              <textarea id="message" name="message" rows="4" required 
+                class="w-full px-5 py-4 bg-white/70 border border-[#A3886D]/20 rounded-2xl font-['Nunito'] text-[#2C332F] placeholder:text-[#2C332F]/40 focus:outline-none focus:ring-2 focus:ring-[#6B8E76] focus:border-transparent focus:bg-white transition-all duration-300 resize-none" 
+                placeholder="Tell us about your dog's breed, weight, and the grooming services you're interested in..."></textarea>
+            </div>
+            
+            <div class="pt-2">
+              <button type="submit" id="submit-btn" 
+                class="w-full px-8 py-4 bg-[#6B8E76] hover:bg-[#5a7863] text-white rounded-2xl font-['Nunito'] font-bold text-lg tracking-wide shadow-[0_10px_20px_-10px_rgba(107,142,118,0.5)] hover:shadow-[0_15px_25px_-10px_rgba(107,142,118,0.6)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                Request Appointment <i data-lucide="paw-print" class="w-5 h-5"></i>
+              </button>
+            </div>
+            
+            <div class="text-center">
+              <p id="form-status" class="font-['Nunito'] text-sm font-medium h-5"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+</section>
+
+<footer class="bg-[#2C332F] text-[#FBF9F6] pt-20 pb-10 border-t-[6px] border-[#6B8E76] relative overflow-hidden">
+  <!-- Subtle background pattern/texture -->
+  <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#FBF9F6 1px, transparent 1px); background-size: 32px 32px;"></div>
+  
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+      
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-6">
+        <a href="#" class="inline-block group">
+          <h2 class="font-['Fraunces'] text-4xl text-[#FBF9F6] tracking-tight flex items-center gap-3">
+            Pawsh <i data-lucide="scissors" class="w-8 h-8 text-[#C9A96E] group-hover:rotate-180 transition-transform duration-700"></i>
+          </h2>
+        </a>
+        <p class="font-['Nunito'] text-[#FBF9F6]/70 text-lg leading-relaxed pr-4">
+          Where mountain dogs get the premium treatment. Located inside Animal Lovers Pet Supply in the heart of Breckenridge, Colorado.
+        </p>
+        <div class="flex items-center gap-4 pt-2">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#C9A96E] hover:text-[#2C332F] transition-all duration-300 hover:-translate-y-1">
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#C9A96E] hover:text-[#2C332F] transition-all duration-300 hover:-translate-y-1">
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="lg:col-span-2 lg:col-start-6 space-y-6">
+        <h4 class="font-['Fraunces'] text-xl text-[#C9A96E]">Explore</h4>
+        <ul class="space-y-4 font-['Nunito']">
+          <li><a href="#about" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300 flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-[#6B8E76] opacity-0 group-hover:opacity-100 transition-opacity"></span> Our Story</a></li>
+          <li><a href="#services" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300 flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-[#6B8E76] opacity-0 group-hover:opacity-100 transition-opacity"></span> Spa Menu</a></li>
+          <li><a href="#features" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300 flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-[#6B8E76] opacity-0 group-hover:opacity-100 transition-opacity"></span> The Experience</a></li>
+          <li><a href="#faq" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300 flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-[#6B8E76] opacity-0 group-hover:opacity-100 transition-opacity"></span> Pet Parent FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-2 space-y-6">
+        <h4 class="font-['Fraunces'] text-xl text-[#C9A96E]">Services</h4>
+        <ul class="space-y-4 font-['Nunito']">
+          <li><a href="#services" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300">Mountain Bath & Brush</a></li>
+          <li><a href="#services" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300">Full Custom Haircut</a></li>
+          <li><a href="#services" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300">Puppy Introduction</a></li>
+          <li><a href="#services" class="text-[#FBF9F6]/80 hover:text-[#C9A96E] transition-colors duration-300">De-Shedding Treatment</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="lg:col-span-3 space-y-6">
+        <h4 class="font-['Fraunces'] text-xl text-[#C9A96E]">Get in Touch</h4>
+        <ul class="space-y-4 font-['Nunito']">
+          <li class="flex items-start gap-3 text-[#FBF9F6]/80">
+            <i data-lucide="map-pin" class="w-5 h-5 text-[#6B8E76] flex-shrink-0 mt-0.5"></i>
+            <span>Inside Animal Lovers Pet Supply<br>Breckenridge, CO 80424</span>
+          </li>
+          <li class="flex items-center gap-3 text-[#FBF9F6]/80">
+            <i data-lucide="phone" class="w-5 h-5 text-[#6B8E76] flex-shrink-0"></i>
+            <span>(970) 555-PAWS</span>
+          </li>
+          <li class="flex items-center gap-3 text-[#FBF9F6]/80">
+            <i data-lucide="mail" class="w-5 h-5 text-[#6B8E76] flex-shrink-0"></i>
+            <a href="mailto:hello@pawshbreck.com" class="hover:text-[#C9A96E] transition-colors duration-300">hello@pawshbreck.com</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-['Nunito'] text-[#FBF9F6]/50 text-sm">
+        &copy; <span id="current-year"></span> Pawsh Pet Grooming. All rights reserved.
+      </p>
+      <div class="flex items-center gap-6 font-['Nunito'] text-sm">
+        <a href="#" class="text-[#FBF9F6]/50 hover:text-[#C9A96E] transition-colors duration-300">Privacy Policy</a>
+        <a href="#" class="text-[#FBF9F6]/50 hover:text-[#C9A96E] transition-colors duration-300">Terms of Service</a>
+        <a href="#" class="text-[#FBF9F6]/50 hover:text-[#C9A96E] transition-colors duration-300">Vaccine Requirements</a>
+      </div>
+    </div>
+  </div>
+  <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
+</footer>
+</div>
+
+<script>
+  lucide.createIcons();
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://zgnpmogdjnnhpwewavnr.supabase.co/functions/v1/contact-form-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: '{{PROJECT_ID}}',
+            name: formData.get('name'),
+            email: formData.get('email'),
+            message: formData.get('message')
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          formStatus.textContent = 'Message sent successfully!';
+          formStatus.className = 'text-sm text-green-600';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = data.error || 'Failed to send message.';
+          formStatus.className = 'text-sm text-red-600';
+        }
+      } catch (error) {
+        formStatus.textContent = 'Network error. Please try again.';
+        formStatus.className = 'text-sm text-red-600';
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>
+</body>
+</html>
